@@ -1,0 +1,2402 @@
+//******************************************************************************
+//
+// clock.js
+//
+//******************************************************************************
+//
+// Author..: José Fernando Leite de Oliveira
+//
+// Begin...: Sat Nov 19 2011
+// Modified: Wed Dec 17 2014
+//
+// Email...: jose.oliveira@smt.ufrj.br
+//
+//******************************************************************************
+//
+// Copyright (C) 2011 - 2014 by José Fernando Leite de Oliveira
+//
+// This program is free software; you can redistribute it  and/or  modify  it
+// under the terms of the GNU General Public License as published by the Free
+// Software Foundation; either version 2 of the License, or  (at your option)
+// any later version.
+//
+// This program is distributed in  the  hope  that  it  will  be  useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+// or FITNESS FOR A PARTICULAR PURPOSE. See the GNU  General  Public  License
+// for more details.
+//
+// You should have received a copy of the GNU General  Public  License  along
+// with this program; if not, write to the  Free  Software  Foundation, Inc.,
+// 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
+//
+//******************************************************************************
+//
+// Copyright (C) 2011 - 2014 by José Fernando Leite de Oliveira
+//
+// Licensed under the Apache License, Version 2.0 (the "License"); you may not
+// use this file except in compliance with the License.  You may obtain a copy
+// of the License at
+//
+//                http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless  required  by  applicable  law  or  agreed  to  in writing, software
+// distributed under the License is distributed on an "AS IS"  BASIS,  WITHOUT
+// WARRANTIES OR  CONDITIONS OF ANY KIND,  either express or implied.  See the
+// License for  the  specific language governing permissions  and  limitations
+// under the License.
+//
+//******************************************************************************
+
+
+//******************************************************************************
+// FUNCTION toHMS
+//******************************************************************************
+
+function toHMS( iTimeMs )
+{
+  var SS = parseInt( iTimeMs/1000.0 + 0.5 );
+
+  if ( SS >= 86400 )
+    SS = SS%86400;
+
+  var MM = parseInt( SS/60 );
+  var HH = parseInt( MM/60 );
+
+
+  HH = HH%24;
+  MM = MM%60;
+  SS = SS%60;
+
+  if ( HH < 10 )
+    HH = '0' + HH;
+
+  if ( MM < 10 )
+    MM = '0' + MM;
+
+  if ( SS < 10 )
+    SS = '0' + SS;
+
+  return HH + ':' + MM + ':' + SS;
+} // End of toHMS.
+
+
+//******************************************************************************
+// OBJECT OBLocale
+//******************************************************************************
+
+function OBLocale( strLang )
+{
+  const lang = { en_US: 0, pt_BR: 1 };
+
+  var ob = this;
+
+  var nLang = lang.en_US;
+
+  var arrDayName = [];
+
+  var arrMonthName = [];
+
+
+  // Day of week name.
+  arrDayName[lang.en_US] = [
+    { short: 'Sun', long: 'Sunday'    },
+    { short: 'Mon', long: 'Monday'    },
+    { short: 'Tue', long: 'Tuesday'   },
+    { short: 'Wed', long: 'Wednesday' },
+    { short: 'Thu', long: 'Thursday'  },
+    { short: 'Fri', long: 'Friday'    },
+    { short: 'Sat', long: 'Saturday'  }
+  ];
+
+  arrDayName[lang.pt_BR] = [
+    { short: 'Dom', long: 'Domingo' },
+    { short: 'Seg', long: 'Segunda' },
+    { short: 'Ter', long: 'Terça'   },
+    { short: 'Qua', long: 'Quarta'  },
+    { short: 'Qui', long: 'Quinta'  },
+    { short: 'Sex', long: 'Sexta'   },
+    { short: 'Sáb', long: 'Sábado'  }
+  ];
+
+  // Month name.
+  arrMonthName[lang.en_US] = [
+    { short: 'Jan', long: 'January'   },
+    { short: 'Feb', long: 'February'  },
+    { short: 'Mar', long: 'March'     },
+    { short: 'Apr', long: 'April'     },
+    { short: 'May', long: 'May'       },
+    { short: 'Jun', long: 'June'      },
+    { short: 'Jul', long: 'July'      },
+    { short: 'Aug', long: 'August'    },
+    { short: 'Sep', long: 'September' },
+    { short: 'Oct', long: 'October'   },
+    { short: 'Nov', long: 'November'  },
+    { short: 'Dec', long: 'December'  }
+  ];
+
+  arrMonthName[lang.pt_BR] = [
+    { short: 'Jan', long: 'Janeiro'   },
+    { short: 'Fev', long: 'Fevereiro' },
+    { short: 'Mar', long: 'Março'     },
+    { short: 'Abr', long: 'Abril'     },
+    { short: 'Mai', long: 'Maio'      },
+    { short: 'Jun', long: 'Junho'     },
+    { short: 'Jul', long: 'Julho'     },
+    { short: 'Ago', long: 'Agosto'    },
+    { short: 'Set', long: 'Setembro'  },
+    { short: 'Out', long: 'Outubro'   },
+    { short: 'Nov', long: 'Novembro'  },
+    { short: 'Dez', long: 'Dezembro'  }
+  ];
+
+
+  // =========================================================================
+  // FUNCTION shortDayName
+  // =========================================================================
+
+  function shortDayName( nDayOfWeek )
+  {
+    if ( 0 <= nDayOfWeek && nDayOfWeek < arrDayName[nLang].length )
+      return arrDayName[nLang][nDayOfWeek].short;
+
+    return nDayOfWeek;
+  }; // End of shortDayName.
+
+
+  // =========================================================================
+  // FUNCTION longDayName
+  // =========================================================================
+
+  function longDayName( nDayOfWeek )
+  {
+    if ( 0 <= nDayOfWeek && nDayOfWeek < arrDayName[nLang].length )
+      return arrDayName[nLang][nDayOfWeek].long;
+
+    return nDayOfWeek;
+  }; // End of longDayName.
+
+
+  // =========================================================================
+  // FUNCTION shortMonthName
+  // =========================================================================
+
+  function shortMonthName( nMonth )
+  {
+    if ( 0 <= nMonth && nMonth < arrMonthName[nLang].length )
+      return arrMonthName[nLang][nMonth].short;
+
+    return nMonth;
+  }; // End of shortMonthName.
+
+
+  // =========================================================================
+  // FUNCTION longMonthName
+  // =========================================================================
+
+  function longMonthName( nMonth )
+  {
+    if ( 0 <= nMonth && nMonth < arrMonthName[nLang].length )
+      return arrMonthName[nLang][nMonth].long;
+
+    return nMonth;
+  }; // End of longMonthName.
+
+
+  // =========================================================================
+  // FUNCTION formatShortDate
+  // =========================================================================
+
+  ob.formatShortDate = function( W, D, M, Y )
+  {
+    var strDate = '';
+
+
+    if ( D < 10 )
+      D = '0' + D;
+
+    switch ( nLang )
+    {
+      case lang.pt_BR:
+        // Qui, 06 Mar 2014.
+
+        strDate = shortDayName( W ) + ', '
+                + D + ' '
+                + shortMonthName( M ) + ' '
+                + Y;
+      break;
+
+      default:
+      case lang.en_US:
+        // Thu, March 06, 2014.
+
+        strDate = shortDayName( W ) + ', '
+                + shortMonthName( M ) + ' ' + D + ', ' +
+                + Y;
+      break;
+    }
+
+    return strDate;
+  }; // End of formatShortDate.
+
+
+  // =========================================================================
+  // FUNCTION formatLongDate
+  // =========================================================================
+
+  ob.formatLongDate = function( W, D, M, Y )
+  {
+    var strDate = '';
+
+
+    if ( D < 10 )
+      D = '0' + D;
+
+    switch ( nLang )
+    {
+      case lang.pt_BR:
+        // Quinta, 06 de Março de 2014.
+
+        strDate = longDayName( W ) + ', '
+                + D + ' de '
+                + longMonthName( M ) + ' de '
+                + Y;
+      break;
+
+      default:
+      case lang.en_US:
+        // Thursday, March 06, 2014.
+
+        strDate = longDayName( W ) + ', '
+                + longMonthName( M ) + ' ' + D + ', ' +
+                + Y;
+      break;
+    }
+
+    return strDate;
+  }; // End of formatLongDate.
+
+
+  // =========================================================================
+  // FUNCTION formatDate
+  // =========================================================================
+
+  ob.formatDate = function( W, D, M, Y, bLong )
+  {
+    return bLong ? ob.formatLongDate( W, D, M, Y )
+                 : ob.formatShortDate( W, D, M, Y );
+  }; // End of formatDate.
+
+
+  // =========================================================================
+  // FUNCTION formatTime
+  // =========================================================================
+
+  ob.formatTime = function( HH, MM, SS, ZZ, base, bSeconds )
+  {
+    var strTime = '';
+
+
+    if ( HH < 10 )
+      HH = '0' + HH;
+
+    if ( MM < 10 )
+      MM = '0' + MM;
+
+    if ( false == bSeconds )
+      strTime = HH + ':' + MM;
+    else
+    {
+      if ( SS < 10 )
+        SS = '0' + SS;
+
+      strTime = HH + ':' + MM + ':' + SS;
+
+      if ( 24 == base )
+        strTime += '.' + ( ZZ/100 );
+    }
+
+    return strTime;
+  }; // End of formatTime.
+
+
+  // =========================================================================
+  // FUNCTION language
+  // =========================================================================
+
+  ob.language = function( )
+  {
+    var strLang = 'en_US';
+
+
+    switch ( nLang )
+    {
+      case lang.en_US: strLang = 'en_US'; break;
+      case lang.pt_BR: strLang = 'pt_BR'; break;
+
+      default:
+      break;
+    }
+
+    return strLang;
+  }; // End of language.
+
+
+  // =========================================================================
+  // FUNCTION setLanguage
+  // =========================================================================
+
+  ob.setLanguage = function( strLang )
+  {
+    if ( undefined == strLang || null == strLang )
+      return;
+
+    nLang = lang.en_US;
+
+    switch ( strLang )
+    {
+      case 'en_US': nLang = lang.en_US; break;
+      case 'pt_BR': nLang = lang.pt_BR; break;
+
+      default:
+      break;
+    }
+  }; // End of setLanguage.
+
+
+  // =========================================================================
+  // Set constructor language.
+  // =========================================================================
+
+  ob.setLanguage( strLang );
+} // End of Object OBLocale.
+
+
+//******************************************************************************
+// OBJECT OBDate
+//******************************************************************************
+
+function OBDate( )
+{
+  var ob = this;
+
+  var bShowUTC = false;
+  var bLongFormat = true;
+
+  var nTimezoneOffset = 0;
+
+  var strEncloseL = '';
+  var strEncloseR = '';
+
+  var obDefLocale = new OBLocale( );
+  var obUsrLocale = null;
+
+
+  // =========================================================================
+  // FUNCTION locale
+  // =========================================================================
+
+   ob.locale = function( )
+   {
+     if ( null != obUsrLocale )
+       return obUsrLocale;
+
+     return obDefLocale;
+   }; // End of locale.
+
+
+  // =========================================================================
+  // FUNCTION setLocale
+  // =========================================================================
+
+   ob.setLocale = function( obNewLocale )
+   {
+     if ( undefined == obNewLocale || null == obNewLocale )
+       return;
+
+     obUsrLocale = obNewLocale;
+   }; // End of setLocale.
+
+
+  // =========================================================================
+  // FUNCTION longFormat
+  // =========================================================================
+
+   ob.longFormat = function( )
+   {
+     return bLongFormat;
+   }; // End of longFormat.
+
+
+  // =========================================================================
+  // FUNCTION setLongFormat
+  // =========================================================================
+
+   ob.setLongFormat = function( bValue )
+   {
+     bLongFormat = bValue;
+   }; // End of setLongFormat.
+
+
+  // =========================================================================
+  // FUNCTION enclose
+  // =========================================================================
+
+  ob.enclose = function( strEncL, strEncR )
+  {
+    strEncloseL = strEncL;
+    strEncloseR = strEncR;
+  }; // End of enclose.
+
+
+  // =========================================================================
+  // FUNCTION format
+  // =========================================================================
+
+  ob.format = function( date )
+  {
+    var W = date.getDay( );      // Day of week  [0 ..  6].
+    var D = date.getDate( );     // Day of month [1 .. 31].
+    var M = date.getMonth( );    // Month        [0 .. 11].
+    var Y = date.getFullYear( ); // Year.
+
+
+    return strEncloseL +
+           ob.locale( ).formatDate( W, D, M, Y, bLongFormat ) +
+           strEncloseR;
+  }; // End of format.
+
+
+  // =========================================================================
+  // FUNCTION showUTC
+  // =========================================================================
+
+  ob.showUTC = function( )
+  {
+    return bShowUTC;
+  }; // End of showUTC.
+
+
+  // =========================================================================
+  // FUNCTION showUTC
+  // =========================================================================
+
+  ob.setShowUTC = function( bUTC )
+  {
+    if ( undefined == bUTC || null == bUTC )
+      bUTC = false;
+
+    bShowUTC = bUTC;
+  }; // End of showUTC.
+
+
+  // =========================================================================
+  // FUNCTION timezoneOffset
+  // =========================================================================
+
+  ob.timezoneOffset = function( )
+  {
+    return nTimezoneOffset;
+  }; // End of timezoneOffset.
+
+
+  // =========================================================================
+  // FUNCTION setTimezoneOffset
+  // =========================================================================
+
+  ob.setTimezoneOffset = function( nOffset )
+  {
+    if ( undefined == nOffset || null == nOffset )
+      nOffset = 0;
+
+    nTimezoneOffset = nOffset;
+  }; // End of setTimezoneOffset.
+
+
+  // =========================================================================
+  // FUNCTION currentDate
+  // =========================================================================
+
+  ob.currentDate = function( )
+  {
+    var curDate = new Date( );
+
+
+    if ( true == bShowUTC )
+    {
+      var Tcur = curDate.getTime( );           // Given in milliseconds.
+      var Toff = curDate.getTimezoneOffset( ); // Given in minutes.
+
+
+      curDate.setTime( Tcur + 60000*Toff );
+    }
+    else if ( 0 != nTimezoneOffset )
+    {
+      var Tcur = curDate.getTime( );           // Given in milliseconds.
+      var Toff = curDate.getTimezoneOffset( ); // Given in minutes.
+      var Tnew = 60*nTimezoneOffset;           // Given in hours.
+
+      curDate.setTime( Tcur + 60000*( Toff + Tnew ) );
+    }
+
+    return curDate;
+  }; // End of currentDate.
+
+
+  // =========================================================================
+  // FUNCTION current
+  // =========================================================================
+
+  ob.current = function( )
+  {
+    return ob.format( ob.currentDate( ) );
+  }; // End of current.
+} // End of Object OBDate.
+
+
+//******************************************************************************
+// OBJECT OBTime
+//******************************************************************************
+
+function OBTime( )
+{
+  var ob = this;
+
+  var bShowUTC = false;
+  var bShowSeconds = true;
+
+  var nTimezoneOffset = 0;
+
+  var strEncloseL = '';
+  var strEncloseR = '';
+
+  var obDefLocale = new OBLocale( );
+  var obUsrLocale = null;
+
+
+  // =========================================================================
+  // FUNCTION locale
+  // =========================================================================
+
+   ob.locale = function( )
+   {
+     if ( null != obUsrLocale )
+       return obUsrLocale;
+
+     return obDefLocale;
+   }; // End of locale.
+
+
+  // =========================================================================
+  // FUNCTION setLocale
+  // =========================================================================
+
+   ob.setLocale = function( obNewLocale )
+   {
+     if ( undefined == obNewLocale || null == obNewLocale )
+       return;
+
+     obUsrLocale = obNewLocale;
+   }; // End of setLocale.
+
+
+  // =========================================================================
+  // FUNCTION showSeconds
+  // =========================================================================
+
+  ob.showSeconds = function( )
+  {
+    return bShowSeconds;
+  }; // End of showSeconds.
+
+
+  // =========================================================================
+  // FUNCTION setShowSeconds
+  // =========================================================================
+
+  ob.setShowSeconds = function( bValue )
+  {
+    bShowSeconds = bValue;
+  }; // End of setShowSeconds.
+
+
+  // =========================================================================
+  // FUNCTION enclose
+  // =========================================================================
+
+  ob.enclose = function( strEncL, strEncR )
+  {
+    strEncloseL = strEncL;
+    strEncloseR = strEncR;
+  }; // End of enclose.
+
+
+  // =========================================================================
+  // FUNCTION convert
+  // =========================================================================
+
+  ob.convert = function( date, base )
+  {
+    var HH = date.getHours( );
+    var MM = date.getMinutes( );
+    var SS = date.getSeconds( );
+    var ZZ = date.getMilliseconds( );
+
+
+    switch ( base )
+    {
+      case 10:
+      {
+        var ss = Math.floor( ( 1000*( 60*( 60*HH + MM ) + SS ) + ZZ + 432 )/864 );
+
+        var hh = Math.floor( ss/10000 );
+        var mm = Math.floor( ss/100 - 100*hh );
+        var ss = ss - 100*( 100*hh + mm );
+
+        HH = hh;
+        MM = mm;
+        SS = ss;
+        ZZ = 0;
+      }
+      break;
+
+      case 20:
+      {
+        var ss  = Math.floor( ( 1000*( 60*( 60*HH + MM ) + SS ) + ZZ + 266 )/432 );
+
+        var hh = Math.floor( ss/10000 );
+        var mm = Math.floor( ss/100 - 100*hh );
+        var ss = ss - 100*( 100*hh + mm );
+
+        HH = hh;
+        MM = mm;
+        SS = ss;
+        ZZ = 0;
+      }
+      break;
+
+      case 12:
+        ZZ = 0;
+      break;
+
+      case 24:
+      {
+        var HS = Math.floor( ( 1000*SS + ZZ + 250 )/500 );
+
+        SS = Math.floor( HS/2 );
+        ZZ = 1000*( HS/2 - SS );
+      }
+      break;
+
+      default:
+      break;
+    }
+
+    return { hours: HH, minutes: MM, seconds: SS, milliseconds: ZZ };
+  }; // End of convert.
+
+
+  // =========================================================================
+  // FUNCTION format
+  // =========================================================================
+
+  ob.format = function( date, base )
+  {
+    var HH = 0;
+    var MM = 0;
+    var SS = 0;
+    var ZZ = 0;
+
+
+    if ( undefined == base || null == base )
+      base = 12;
+
+    time = ob.convert( date, base );
+    HH = time.hours;
+    MM = time.minutes;
+    SS = time.seconds;
+    ZZ = time.milliseconds;
+
+    return strEncloseL +
+           ob.locale( ).formatTime( HH, MM, SS, ZZ, base, bShowSeconds ) +
+           strEncloseR;
+  }; // End of format.
+
+
+  // =========================================================================
+  // FUNCTION showUTC
+  // =========================================================================
+
+  ob.showUTC = function( )
+  {
+    return bShowUTC;
+  }; // End of showUTC.
+
+
+  // =========================================================================
+  // FUNCTION showUTC
+  // =========================================================================
+
+  ob.setShowUTC = function( bUTC )
+  {
+    if ( undefined == bUTC || null == bUTC )
+      bUTC = false;
+
+    bShowUTC = bUTC;
+  }; // End of showUTC.
+
+
+  // =========================================================================
+  // FUNCTION timezoneOffset
+  // =========================================================================
+
+  ob.timezoneOffset = function( )
+  {
+    return nTimezoneOffset;
+  }; // End of timezoneOffset.
+
+
+  // =========================================================================
+  // FUNCTION setTimezoneOffset
+  // =========================================================================
+
+  ob.setTimezoneOffset = function( nOffset )
+  {
+    if ( undefined == nOffset || null == nOffset )
+      nOffset = 0;
+
+    nTimezoneOffset = nOffset;
+  }; // End of setTimezoneOffset.
+
+
+  // =========================================================================
+  // FUNCTION currentTime
+  // =========================================================================
+
+  ob.currentTime = function( )
+  {
+    var curDate = new Date( );
+
+
+    if ( true == bShowUTC )
+    {
+      var Tcur = curDate.getTime( );           // Given in milliseconds.
+      var Toff = curDate.getTimezoneOffset( ); // Given in minutes.
+
+
+      curDate.setTime( Tcur + 60000*Toff );
+    }
+    else if ( 0 != nTimezoneOffset )
+    {
+      var Tcur = curDate.getTime( );           // Given in milliseconds.
+      var Toff = curDate.getTimezoneOffset( ); // Given in minutes.
+      var Tnew = 60*nTimezoneOffset;           // Given in hours.
+
+      curDate.setTime( Tcur + 60000*( Toff + Tnew ) );
+    }
+
+    return curDate;
+  }; // End of currentTime.
+
+
+  // =========================================================================
+  // FUNCTION current
+  // =========================================================================
+
+  ob.current = function( base )
+  {
+    return ob.format( ob.currentTime( ), base );
+  }; // End of current.
+
+
+  // =========================================================================
+  // FUNCTION stamp
+  // =========================================================================
+
+  ob.stamp = function( )
+  {
+    return ob.currentTime( ).getTime( );
+  }; // End of stamp.
+} // End of Object OBTime.
+
+
+//******************************************************************************
+// OBJECT OBDateTime
+//******************************************************************************
+
+function OBDateTime( )
+{
+  var ob = this;
+
+  var bShowUTC = false;
+
+  var nTimezoneOffset = 0;
+
+  var strEncloseL = '';
+  var strEncloseR = '';
+
+  var obDefLocale = new OBLocale( );
+  var obUsrLocale = null;
+
+  var obDate = new OBDate( );
+  var obTime = new OBTime( );
+
+
+  // =========================================================================
+  // FUNCTION time
+  // =========================================================================
+
+  ob.time = function( )
+  {
+    return obTime;
+  }; // End of time.
+
+
+  // =========================================================================
+  // FUNCTION date
+  // =========================================================================
+
+  ob.date = function( )
+  {
+    return obDate;
+  }; // End of date.
+
+
+  // =========================================================================
+  // FUNCTION locale
+  // =========================================================================
+
+   ob.locale = function( )
+   {
+     if ( null != obUsrLocale )
+       return obUsrLocale;
+
+     return obDefLocale;
+   }; // End of locale.
+
+
+  // =========================================================================
+  // FUNCTION setLocale
+  // =========================================================================
+
+   ob.setLocale = function( obNewLocale )
+   {
+     if ( undefined == obNewLocale || null == obNewLocale )
+       return;
+
+     obUsrLocale = obNewLocale;
+
+     ob.date( ).setLocale( obUsrLocale );
+     ob.time( ).setLocale( obUsrLocale );
+   }; // End of setLocale.
+
+
+  // =========================================================================
+  // FUNCTION showSeconds
+  // =========================================================================
+
+  ob.showSeconds = function( )
+  {
+    return ob.time( ).showSeconds( );
+  }; // End of showSeconds.
+
+
+  // =========================================================================
+  // FUNCTION setShowSeconds
+  // =========================================================================
+
+  ob.setShowSeconds = function( bValue )
+  {
+    ob.time( ).setShowSeconds( bValue );
+  }; // End of setShowSeconds.
+
+
+  // =========================================================================
+  // FUNCTION longFormat
+  // =========================================================================
+
+   ob.longFormat = function( )
+   {
+     return ob.date( ).longFormat( );
+   }; // End of longFormat.
+
+
+  // =========================================================================
+  // FUNCTION setLongFormat
+  // =========================================================================
+
+   ob.setLongFormat = function( bValue )
+   {
+     ob.date( ).setLongFormat( bValue );
+   }; // End of setLongFormat.
+
+
+  // =========================================================================
+  // FUNCTION enclose
+  // =========================================================================
+
+  ob.enclose = function( strEncL, strEncR )
+  {
+    strEncloseL = strEncL;
+    strEncloseR = strEncR;
+  }; // End of enclose.
+
+
+  // =========================================================================
+  // FUNCTION format
+  // =========================================================================
+
+  ob.format = function( date, base )
+  {
+    return strEncloseL +
+           ob.date( ).format( date ) + ' ' + ob.time( ).format( date, base ) +
+           strEncloseR;
+  }; // End of format.
+
+
+  // =========================================================================
+  // FUNCTION showUTC
+  // =========================================================================
+
+  ob.showUTC = function( )
+  {
+    return bShowUTC;
+  }; // End of showUTC.
+
+
+  // =========================================================================
+  // FUNCTION setShowUTC
+  // =========================================================================
+
+  ob.setShowUTC = function( bUTC )
+  {
+    if ( undefined == bUTC || null == bUTC )
+      bUTC = false;
+
+    bShowUTC = bUTC;
+  }; // End of setShowUTC.
+
+
+  // =========================================================================
+  // FUNCTION timezoneOffset
+  // =========================================================================
+
+  ob.timezoneOffset = function( )
+  {
+    return nTimezoneOffset;
+  }; // End of timezoneOffset.
+
+
+  // =========================================================================
+  // FUNCTION setTimezoneOffset
+  // =========================================================================
+
+  ob.setTimezoneOffset = function( nOffset )
+  {
+    if ( undefined == nOffset || null == nOffset )
+      nOffset = 0;
+
+    nTimezoneOffset = nOffset;
+  }; // End of setTimezoneOffset.
+
+
+  // =========================================================================
+  // FUNCTION currentDateTime
+  // =========================================================================
+
+  ob.currentDateTime = function( )
+  {
+    var curDate = new Date( );
+
+
+    if ( true == bShowUTC )
+    {
+      var Tcur = curDate.getTime( );           // Given in milliseconds.
+      var Toff = curDate.getTimezoneOffset( ); // Given in minutes.
+
+
+      curDate.setTime( Tcur + 60000*Toff );
+    }
+    else if ( 0 != nTimezoneOffset )
+    {
+      var Tcur = curDate.getTime( );           // Given in milliseconds.
+      var Toff = curDate.getTimezoneOffset( ); // Given in minutes.
+      var Tnew = 60*nTimezoneOffset;           // Given in hours.
+
+      curDate.setTime( Tcur + 60000*( Toff + Tnew ) );
+    }
+
+    return curDate;
+  }; // End of currentDateTime.
+
+
+  // =========================================================================
+  // FUNCTION current
+  // =========================================================================
+
+  ob.current = function( base )
+  {
+    return ob.format( ob.currentDateTime( ), base );
+  }; // End of current.
+} // End of Object OBDateTime.
+
+
+//******************************************************************************
+// OBJECT OBClock
+//******************************************************************************
+
+function OBClock( szID )
+{
+  var ob = this;
+  var el = document.getElementById( szID );
+
+  var bShowDate = true;
+  var bTimeoutRepeat = false;
+
+  var iTimerID = null;
+  var iInterval = 1000; // Milliseconds.
+
+  var timeoutAt = { hours: 0, minutes: 0, seconds: 0 };
+
+  var obDateTime = new OBDateTime( );
+
+
+  // =========================================================================
+  // FUNCTION compare
+  // =========================================================================
+
+  ob.compare = function( date, hms )
+  {
+    if ( undefined == date || null == date )
+      return false;
+
+    if ( undefined == hms || null == hms )
+      return false;
+
+    if ( date.getHours( )   == hms.hours &&
+         date.getMinutes( ) == hms.minutes &&
+         date.getSeconds( ) == hms.seconds )
+      return true;
+
+    return false;
+  }; // End of compare.
+
+
+  // =========================================================================
+  // FUNCTION timeout
+  // =========================================================================
+
+  ob.timeout = function( )
+  {
+  }; // End of timeout.
+
+
+  // =========================================================================
+  // FUNCTION timeoutAction
+  // =========================================================================
+
+  ob.timeoutAction = function( fnTimeout, atHMS, bRepeat )
+  {
+    if ( undefined == fnTimeout || null == fnTimeout )
+    {
+      fnTimeout = null;
+      atHMS     = null;
+      bRepeat   = false;
+    }
+    else if ( undefined == atHMS || null == atHMS )
+    {
+      atHMS   = null;
+      bRepeat = false;
+    }
+    else if ( undefined == bRepeat || null == bRepeat )
+    {
+      bRepeat = false;
+    }
+
+    ob.timeout     = fnTimeout;
+    timeoutAt      = atHMS;
+    bTimeoutRepeat = bRepeat;
+  }; // End of timeoutAction.
+
+
+  // =========================================================================
+  // FUNCTION dateTime
+  // =========================================================================
+
+  ob.dateTime = function( )
+  {
+    return obDateTime;
+  }; // End of dateTime.
+
+
+  // =========================================================================
+  // FUNCTION update
+  // =========================================================================
+
+  ob.update = function( )
+  {
+    var date = ob.dateTime( ).currentDateTime( );
+
+
+    if ( true == ob.compare( date, timeoutAt ) )
+    {
+      ob.timeout( );
+
+      if ( false == bTimeoutRepeat )
+        timeoutAt = null;
+    }
+
+    el.innerHTML = ( ( true == bShowDate )
+                 ? ob.dateTime( ).format( date )
+                 : ob.dateTime( ).time( ).format( date ) );
+  }; // End of update.
+
+
+  // =========================================================================
+  // FUNCTION showDate
+  // =========================================================================
+
+  ob.showDate = function( )
+  {
+    return bShowDate;
+  }; // End of showDate.
+
+
+  // =========================================================================
+  // FUNCTION setShowDate
+  // =========================================================================
+
+  ob.setShowDate = function( bValue )
+  {
+    bShowDate = bValue;
+  }; // End of setShowDate.
+
+
+  // =========================================================================
+  // FUNCTION isActive
+  // =========================================================================
+
+  ob.isActive = function( )
+  {
+    return ( null != iTimerID );
+  }; // End of isActive.
+
+
+  // =========================================================================
+  // FUNCTION stop
+  // =========================================================================
+
+  ob.stop = function( )
+  {
+    if ( true == ob.isActive( ) )
+      clearInterval( iTimerID );
+  }; // End of stop.
+
+
+  // =========================================================================
+  // FUNCTION start
+  // =========================================================================
+
+  ob.start = function( iTime, bShowDate )
+  {
+    if ( null == el )
+      return;
+
+    iTime = parseInt( iTime );
+
+    if ( null == bShowDate )
+      bShowDate = true;
+
+    if ( null == iTime )
+      iTime = 1000;
+
+    if ( iTime < 1000 )
+    {
+      iTime = 1000;
+
+      ob.dateTime( ).setShowSeconds( true );
+      ob.dateTime( ).setLongFormat( true );
+    }
+
+    if ( iTime == 60000 )
+    {
+      ob.dateTime( ).setShowSeconds( false );
+      ob.dateTime( ).setLongFormat( true );
+    }
+
+    ob.setShowDate( bShowDate );
+    ob.stop( );
+
+    iInterval = iTime;
+    iTimerID = setInterval( ob.update, iInterval );
+
+    ob.update( );
+  }; // End of start.
+} // End of Object OBClock.
+
+
+//******************************************************************************
+// OBJECT OBAnalogClock
+//******************************************************************************
+
+function OBAnalogClock( szID )
+{
+  var ob = this;
+
+  var cvs = document.getElementById( szID );
+  var ctx = cvs.getContext( '2d' );
+
+  var iW = cvs.width;
+  var iH = cvs.height;
+
+  var iR = ( ( iW > iH ) ? iH : iW )/2;
+
+  var bShowDate = true;
+  var bTimeoutRepeat = false;
+
+  var iTimerID = null;
+
+  var timeoutAt = { hours: 0, minutes: 0, seconds: 0 };
+
+  var obDateTime = new OBDateTime( );
+
+
+  var iMode = 12; // Classic 12 hour clock.
+
+  var fonList =
+  {
+    scale:
+    {
+      major : 'Bold 14px Sans-Serif',
+      middle: '10px Sans-Serif',
+      minor : '10px Sans-Serif'
+    },
+
+    title: '10px Sans-Serif',
+
+    date : 'Bold 10px Sans-Serif',
+    time : 'Bold 12px Sans-Serif'
+  };
+
+  var colList =
+  {
+    border: '#FFFFFF',
+
+    scale :
+    {
+      number: { major: '#FFFFFF', middle: '#00FF00', minor: '#FF0000' },
+      ticks : { major: '#FFFFFF', middle: '#C0C0C0', minor: '#808080' }
+    },
+
+    hand  : { hour: '#0000FF', minute: '#00FF00', second: '#FF0000' },
+
+    title : '#FFFFFF',
+
+    date  : '#FFFFFF',
+    time  : '#FFFFFF'
+  };
+
+
+  // ===========================================================================
+  // FUNCTION size
+  // ===========================================================================
+
+  ob.size = function( )
+  {
+    return { width: iW, height: iH };
+  }; // End of size.
+
+
+  // ===========================================================================
+  // FUNCTION setSize
+  // ===========================================================================
+
+  ob.setSize = function( sz )
+  {
+    iW = sz.width;
+    iH = sz.height;
+
+    iR = ( ( iW > iH ) ? iH : iW )/2;
+  }; // End of setSize.
+
+
+  // =========================================================================
+  // FUNCTION compare
+  // =========================================================================
+
+  ob.compare = function( date, hms )
+  {
+    if ( undefined == date || null == date )
+      return false;
+
+    if ( undefined == hms || null == hms )
+      return false;
+
+    if ( date.getHours( )   == hms.hours &&
+         date.getMinutes( ) == hms.minutes &&
+         date.getSeconds( ) == hms.seconds )
+      return true;
+
+    return false;
+  }; // End of compare.
+
+
+  // =========================================================================
+  // FUNCTION timeout
+  // =========================================================================
+
+  ob.timeout = function( )
+  {
+  }; // End of timeout.
+
+
+  // =========================================================================
+  // FUNCTION timeoutAction
+  // =========================================================================
+
+  ob.timeoutAction = function( fnTimeout, atHMS, bRepeat )
+  {
+    if ( undefined == fnTimeout || null == fnTimeout )
+    {
+      fnTimeout = null;
+      atHMS     = null;
+      bRepeat   = false;
+    }
+    else if ( undefined == atHMS || null == atHMS )
+    {
+      atHMS   = null;
+      bRepeat = false;
+    }
+    else if ( undefined == bRepeat || null == bRepeat )
+    {
+      bRepeat = false;
+    }
+
+    ob.timeout     = fnTimeout;
+    timeoutAt      = atHMS;
+    bTimeoutRepeat = bRepeat;
+  }; // End of timeoutAction.
+
+
+  // =========================================================================
+  // FUNCTION dateTime
+  // =========================================================================
+
+  ob.dateTime = function( )
+  {
+    return obDateTime;
+  }; // End of dateTime.
+
+
+  // ===========================================================================
+  // FUNCTION clock10H
+  // ===========================================================================
+
+  ob.clock10H = function( date )
+  {
+    // Get time. -----------------------------------------------------------
+
+    var time = ob.dateTime( ).time( ).convert( date, 10 );
+
+    var iMetHour = time.hours;
+    var iMetMin  = time.minutes;
+    var iMetSec  = time.seconds;
+
+    var strTime = ob.dateTime( ).time( ).format( date, 10 );
+    var strDate = ob.dateTime( ).date( ).format( date );
+
+
+    // Draw clock. ---------------------------------------------------------
+
+    ctx.save( );
+    ctx.clearRect( 0, 0, iW, iH );
+
+    ctx.translate( iW/2, iH/2 );
+
+    //ctx.scale( 0.4, 0.4 );
+    ctx.rotate( -Math.PI/2 );
+
+    // Hour marks. ---------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.scale.ticks.major;
+    ctx.fillStyle   = 'black';
+    ctx.lineWidth   = 5;
+
+    ctx.beginPath( );
+
+    for ( i = 0; i < 10; i++ )
+    {
+      ctx.rotate( Math.PI/5 );
+
+      ctx.moveTo( ( 80*iR + 50 )/100, 0 );
+      ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+    }
+
+    ctx.stroke( );
+
+    ctx.save( );
+
+    ctx.fillStyle    = colList.scale.number.major;
+
+    ctx.font         = fonList.scale.major;
+    ctx.textAlign    = 'center';
+    ctx.textBaseline = 'middle';
+
+    var dAng;
+    var iOff = ctx.measureText( '00' ).width + 4;
+    var dRad = ( 80*iR + 50 )/100 - iOff/2;
+
+    ctx.rotate( Math.PI/2 );
+
+    for ( i = 0; i < 10; i++ )
+    {
+      dAng = ( 2*i - 3  )*Math.PI/10;
+      ctx.fillText( i + 1, dRad*Math.cos( dAng ), dRad*Math.sin( dAng ) );
+    }
+
+    ctx.font = fonList.title;
+    ctx.fillStyle = colList.title;
+
+    ctx.fillText( 'Zechnus', 0, -( 48*iR + 50 )/100 );
+    ctx.fillText( 'Metric 10', 0, -( 48*iR + 50 )/100 + 14 );
+
+    ctx.font = fonList.date;
+    ctx.fillStyle = colList.date;
+
+    ctx.fillText( strDate, 0, ( 48*iR + 50 )/100 - 16 );
+
+    ctx.font = fonList.time;
+    ctx.fillStyle = colList.time;
+
+    ctx.fillText( strTime, 0, ( 48*iR + 50 )/100 );
+
+    ctx.restore( );
+    ctx.restore( );
+
+    // Minute marks. -------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.scale.ticks.middle;
+    ctx.fillStyle   = 'black';
+    ctx.lineWidth   = 3;
+
+    ctx.beginPath( );
+
+    ctx.rotate( Math.PI/10 );
+
+    for ( i = 0; i < 10; i++ )
+    {
+      ctx.moveTo( ( 82*iR + 50 )/100, 0 );
+      ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+
+      ctx.rotate( Math.PI/5 );
+    }
+
+    ctx.stroke( );
+    ctx.restore( );
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.scale.ticks.minor;
+    ctx.fillStyle   = 'black';
+    ctx.lineWidth   = 3;
+
+    ctx.beginPath( );
+
+    for ( i = 0; i < 100; i++ )
+    {
+      if ( i%5 != 0 )
+      {
+        ctx.moveTo( ( 86*iR + 50 )/100, 0 );
+        ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+      }
+
+      ctx.rotate( Math.PI/50 );
+    }
+
+    ctx.stroke( );
+    ctx.restore( );
+
+    // Write hours. --------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.hand.hour;
+    ctx.fillStyle   = 'black';
+    ctx.lineCap     = 'round';
+    ctx.lineWidth   = 7;
+
+    ctx.rotate( Math.PI*( iMetHour + ( iMetMin + iMetSec/100.0 )/100.0 )/5.0 );
+
+    ctx.beginPath( );
+    ctx.moveTo( -( 12*iR + 50 )/100, 0 );
+    ctx.lineTo(  ( 54*iR + 50 )/100, 0 );
+    ctx.stroke( );
+
+    ctx.restore( );
+
+    // Write minutes. ------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.hand.minute;
+    ctx.fillStyle   = 'black';
+    ctx.lineCap     = 'round';
+    ctx.lineWidth   = 5;
+
+    ctx.rotate( Math.PI*( iMetMin + iMetSec/100.0 )/50.0 );
+
+    ctx.beginPath( );
+    ctx.moveTo( -( 19*iR + 50 )/100, 0 );
+    ctx.lineTo(  ( 72*iR + 50 )/100, 0 );
+    ctx.stroke( );
+
+    ctx.restore( );
+
+    // Write seconds. ------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.hand.second;
+    ctx.fillStyle   = colList.hand.second;
+    ctx.lineCap     = 'round';
+    ctx.lineWidth   = 3;
+
+    if ( true == ob.dateTime( ).showSeconds( ) )
+    {
+      ctx.rotate( Math.PI*iMetSec/50.0 );
+
+      ctx.beginPath( );
+
+      ctx.moveTo( -( 20*iR + 50 )/100, 0 );
+      ctx.lineTo(  ( 75*iR + 50 )/100, 0 );
+
+      ctx.stroke( );
+
+      ctx.beginPath( );
+
+      ctx.lineCap = 'butt';
+
+      if ( iMetSec%5!= 0 )
+      {
+       ctx.moveTo( ( 86*iR + 50 )/100, 0 );
+       ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+      }
+      else if ( iMetSec%10!= 0 )
+      {
+        ctx.moveTo( ( 82*iR + 50 )/100, 0 );
+        ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+      }
+      else
+      {
+        ctx.lineWidth = 5;
+        ctx.moveTo( ( 80*iR + 50 )/100, 0 );
+        ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+      }
+
+      ctx.stroke( );
+    }
+
+    ctx.beginPath( );
+    ctx.arc( 0, 0, ( 5*iR + 50 )/100, 0, 2*Math.PI, true );
+    ctx.fill( );
+
+    ctx.restore( );
+
+    // Write border. -------------------------------------------------------
+
+    ctx.beginPath( );
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = colList.border;
+    ctx.arc( 0, 0, ( 95*iR + 50 )/100, 0, 2*Math.PI, true );
+    ctx.stroke( );
+
+    ctx.restore( );
+  }; // End of clock10H.
+
+
+  // =========================================================================
+  // FUNCTION clock20H
+  // =========================================================================
+
+  ob.clock20H = function( date )
+  {
+    // Get szTime. ---------------------------------------------------------
+
+    var time = ob.dateTime( ).time( ).convert( date, 20 );
+
+    var iMetHour = time.hours;
+    var iMetMin  = time.minutes;
+    var iMetSec  = time.seconds;
+
+    var strTime  = ob.dateTime( ).time( ).format( date, 20 );
+    var strDate  = ob.dateTime( ).date( ).format( date );
+
+
+    iMetHour = ( iMetHour > 10 ) ? iMetHour - 10 : iMetHour;
+
+    // Draw clock. ---------------------------------------------------------
+
+    ctx.save( );
+    ctx.clearRect( 0, 0, iW, iH );
+
+    ctx.translate( iW/2, iH/2 );
+
+    //ctx.scale( 0.4, 0.4 );
+    ctx.rotate( -Math.PI/2 );
+
+    // Hour marks. ---------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.scale.ticks.major;
+    ctx.fillStyle   = 'black';
+    ctx.lineWidth   = 5;
+
+    ctx.beginPath( );
+
+    for ( i = 0; i < 10; i++ )
+    {
+      ctx.rotate( Math.PI/5 );
+
+      ctx.moveTo( ( 80*iR + 50 )/100, 0 );
+      ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+    }
+
+    ctx.stroke( );
+
+    ctx.save( );
+
+    ctx.fillStyle    = colList.scale.number.major;
+
+    ctx.font         = fonList.scale.major;
+    ctx.textAlign    = 'center';
+    ctx.textBaseline = 'middle';
+
+    var dAng;
+    var iOff = ctx.measureText( '00' ).width + 4;
+    var dRad = ( 80*iR + 50 )/100 - iOff/2;
+
+    ctx.rotate( Math.PI/2 );
+
+    for ( i = 0; i < 10; i++ )
+    {
+      dAng = ( 2*i - 3  )*Math.PI/10;
+      ctx.fillText( i + 1, dRad*Math.cos( dAng ), dRad*Math.sin( dAng ) );
+    }
+
+    ctx.font = fonList.title;
+    ctx.fillStyle = colList.title;
+
+    ctx.fillText( 'Zechnus', 0, -( 48*iR + 50 )/100 );
+    ctx.fillText( 'Metric 20', 0, -( 48*iR + 50 )/100 + 14 );
+
+    ctx.font = fonList.date;
+    ctx.fillStyle = colList.date;
+
+    ctx.fillText( strDate, 0, ( 48*iR + 50 )/100 - 16 );
+
+    ctx.font = fonList.time;
+    ctx.fillStyle = colList.time;
+
+    ctx.fillText( strTime, 0, ( 48*iR + 50 )/100 );
+
+    ctx.restore( );
+    ctx.restore( );
+
+    // Minute marks. -------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.scale.ticks.middle;
+    ctx.fillStyle   = 'black';
+    ctx.lineWidth   = 3;
+
+    ctx.beginPath( );
+
+    ctx.rotate( Math.PI/10 );
+
+    for ( i = 0; i < 10; i++ )
+    {
+      ctx.moveTo( ( 82*iR + 50 )/100, 0 );
+      ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+
+      ctx.rotate( Math.PI/5 );
+    }
+
+    ctx.stroke( );
+    ctx.restore( );
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.scale.ticks.minor;
+    ctx.fillStyle   = 'black';
+    ctx.lineWidth   = 3;
+
+    ctx.beginPath( );
+
+    for ( i = 0; i < 100; i++ )
+    {
+      if ( i%5!= 0 )
+      {
+        ctx.moveTo( ( 86*iR + 50 )/100, 0 );
+        ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+      }
+
+      ctx.rotate( Math.PI/50 );
+    }
+
+    ctx.stroke( );
+    ctx.restore( );
+
+    // Write hours. --------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.hand.hour;
+    ctx.fillStyle   = 'black';
+    ctx.lineCap     = 'round';
+    ctx.lineWidth   = 7;
+
+    ctx.rotate( Math.PI*( iMetHour + ( iMetMin + iMetSec/100.0 )/100.0 )/5.0 );
+
+    ctx.beginPath( );
+    ctx.moveTo( -( 12*iR + 50 )/100, 0 );
+    ctx.lineTo(  ( 54*iR + 50 )/100, 0 );
+    ctx.stroke( );
+
+    ctx.restore( );
+
+    // Write minutes. ------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.hand.minute;
+    ctx.fillStyle   = 'black';
+    ctx.lineCap     = 'round';
+    ctx.lineWidth   = 5;
+
+    ctx.rotate( Math.PI*( iMetMin + iMetSec/100.0 )/50.0 );
+
+    ctx.beginPath( );
+    ctx.moveTo( -( 19*iR + 50 )/100, 0 );
+    ctx.lineTo(  ( 72*iR + 50 )/100, 0 );
+    ctx.stroke( );
+
+    ctx.restore( );
+
+    // Write seconds. ------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.hand.second;
+    ctx.fillStyle   = colList.hand.second;
+    ctx.lineCap     = 'round';
+    ctx.lineWidth   = 3;
+
+    if ( true == ob.dateTime( ).showSeconds( ) )
+    {
+      ctx.rotate( Math.PI*iMetSec/50.0 );
+
+       ctx.beginPath( );
+
+      ctx.moveTo( -( 20*iR + 50 )/100, 0 );
+      ctx.lineTo(  ( 75*iR + 50 )/100, 0 );
+
+      ctx.stroke( );
+
+      ctx.beginPath( );
+
+      ctx.lineCap = 'butt';
+
+      if ( iMetSec%5!= 0 )
+      {
+        ctx.moveTo( ( 86*iR + 50 )/100, 0 );
+        ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+      }
+      else if ( iMetSec%10!= 0 )
+      {
+        ctx.moveTo( ( 82*iR + 50 )/100, 0 );
+        ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+      }
+      else
+      {
+        ctx.lineWidth = 5;
+        ctx.moveTo( ( 80*iR + 50 )/100, 0 );
+        ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+      }
+
+      ctx.stroke( );
+    }
+
+    ctx.beginPath( );
+    ctx.arc( 0, 0, ( 5*iR + 50 )/100, 0, 2*Math.PI, true );
+    ctx.fill( );
+
+    ctx.restore( );
+
+    // Write border. -------------------------------------------------------
+
+    ctx.beginPath( );
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = colList.border;
+    ctx.arc( 0, 0, ( 95*iR + 50 )/100, 0, 2*Math.PI, true );
+    ctx.stroke( );
+
+    ctx.restore( );
+  }; // End of clock20H.
+
+
+  // =========================================================================
+  // FUNCTION clock12H
+  // =========================================================================
+
+  ob.clock12H = function( date )
+  {
+    // Get szTime. ---------------------------------------------------------
+
+    var time = ob.dateTime( ).time( ).convert( date, 12 );
+
+    var iHour = time.hours;
+    var iMin  = time.minutes;
+    var iSec  = time.seconds;
+
+    var strTime  = ob.dateTime( ).time( ).format( date, 12 );
+    var strDate  = ob.dateTime( ).date( ).format( date );
+
+
+    iHour = iHour >= 12 ? iHour - 12 : iHour;
+
+    // Draw clock. ---------------------------------------------------------
+
+    ctx.save( );
+    ctx.clearRect( 0, 0, iW, iH );
+
+    ctx.translate( iW/2, iH/2 );
+
+    //ctx.scale( 0.4, 0.4 );
+    ctx.rotate( -Math.PI/2 );
+
+    // Hour marks. ---------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.scale.ticks.major;
+    ctx.fillStyle   = 'black';
+    ctx.lineWidth   = 5;
+
+    ctx.beginPath( );
+
+    for ( i = 0; i < 12; i++ )
+    {
+      ctx.rotate( Math.PI/6 );
+      ctx.moveTo( ( 80*iR + 50 )/100, 0 );
+      ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+    }
+
+    ctx.stroke( );
+
+    ctx.save( );
+
+    ctx.fillStyle    = colList.scale.number.major;
+
+    ctx.font         = fonList.scale.major;
+    ctx.textAlign    = 'center';
+    ctx.textBaseline = 'middle';
+
+    var dAng;
+    var iOff = ctx.measureText( '00' ).width + 4;
+    var dRad = ( 80*iR + 50 )/100 - iOff/2;
+
+    ctx.rotate( Math.PI/2 );
+
+    for ( i = 0; i < 12; i++ )
+    {
+      dAng = ( i - 2 )*Math.PI/6;
+      ctx.fillText( i + 1, dRad*Math.cos( dAng ), dRad*Math.sin( dAng ) );
+    }
+
+    ctx.font = fonList.title;
+    ctx.fillStyle = colList.title;
+
+    ctx.fillText( 'Zechnus', 0, -( 48*iR + 50 )/100 );
+    ctx.fillText( 'Classic 12', 0, -( 48*iR + 50 )/100 + 14 );
+
+    ctx.font = fonList.date;
+    ctx.fillStyle = colList.date;
+
+    ctx.fillText( strDate, 0, ( 48*iR + 50 )/100 - 16 );
+
+    ctx.font = fonList.time;
+    ctx.fillStyle = colList.time;
+
+    ctx.fillText( strTime, 0, ( 48*iR + 50 )/100 );
+
+    ctx.restore( );
+    ctx.restore( );
+
+    // Minute marks. -------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.scale.ticks.middle;
+    ctx.fillStyle   = 'black';
+    ctx.lineWidth   = 3;
+
+    ctx.beginPath( );
+
+    for ( i = 0; i < 60; i++ )
+    {
+      if ( i%5!= 0 )
+      {
+        ctx.moveTo( ( 86*iR + 50 )/100, 0 );
+        ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+      }
+      ctx.rotate( Math.PI/30 );
+    }
+
+    ctx.stroke( );
+    ctx.restore( );
+
+    // Write hours. --------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.hand.hour;
+    ctx.fillStyle   = 'black';
+    ctx.lineCap     = 'round';
+    ctx.lineWidth   = 7;
+
+    ctx.rotate( Math.PI*( iHour + ( iMin + iSec/60.0 )/60.0 )/6.0 );
+
+    ctx.beginPath( );
+    ctx.moveTo( -( 12*iR + 50 )/100, 0 );
+    ctx.lineTo(  ( 54*iR + 50 )/100, 0 );
+    ctx.stroke( );
+
+    ctx.restore( );
+
+    // Write minutes. ------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.hand.minute;
+    ctx.fillStyle   = 'black';
+    ctx.lineCap     = 'round';
+    ctx.lineWidth   = 5;
+
+    ctx.rotate( Math.PI*( iMin + iSec/60.0 )/30.0 );
+
+    ctx.beginPath( );
+    ctx.moveTo( -( 19*iR + 50 )/100, 0 );
+    ctx.lineTo(  ( 72*iR + 50 )/100, 0 );
+    ctx.stroke( );
+
+    ctx.restore( );
+
+    // Write seconds. ------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.hand.second;
+    ctx.fillStyle   = colList.hand.second;
+    ctx.lineCap     = 'round';
+    ctx.lineWidth   = 3;
+
+    if ( true == ob.dateTime( ).showSeconds( ) )
+    {
+      ctx.rotate( Math.PI*iSec/30.0 );
+
+      ctx.beginPath( );
+
+      ctx.moveTo( -( 20*iR + 50 )/100, 0 );
+      ctx.lineTo(  ( 75*iR + 50 )/100, 0 );
+
+      ctx.stroke( );
+
+      ctx.beginPath( );
+
+      ctx.lineCap = 'butt';
+
+      if ( iSec%5!= 0 )
+      {
+        ctx.moveTo( ( 86*iR + 50 )/100, 0 );
+        ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+      }
+      else
+      {
+        ctx.lineWidth = 5;
+        ctx.moveTo( ( 80*iR + 50 )/100, 0 );
+        ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+      }
+
+      ctx.stroke( );
+    }
+
+    ctx.beginPath( );
+    ctx.arc( 0, 0, ( 5*iR + 50 )/100, 0, 2*Math.PI, true );
+    ctx.fill( );
+
+    ctx.restore( );
+
+    // Write border. -------------------------------------------------------
+
+    ctx.beginPath( );
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = colList.border;
+    ctx.arc( 0, 0, ( 95*iR + 50 )/100, 0, 2*Math.PI, true );
+    ctx.stroke( );
+
+    ctx.restore( );
+  }; // End of clock12H.
+
+
+  // =========================================================================
+  // FUNCTION clock24H
+  // =========================================================================
+
+  ob.clock24H = function( date )
+  {
+    // Get time. -----------------------------------------------------------
+
+    var time = ob.dateTime( ).time( ).convert( date, 24 );
+
+    var iHour = time.hours;
+    var iMin  = time.minutes;
+    var iSec  = time.seconds + time.milliseconds/1000;
+
+    var strTime  = ob.dateTime( ).time( ).format( date, 24 );
+    var strDate  = ob.dateTime( ).date( ).format( date );
+
+
+    // Draw clock. ---------------------------------------------------------
+
+    ctx.save( );
+    ctx.clearRect( 0, 0, iW, iH );
+
+    ctx.translate( iW/2, iH/2 );
+
+    //ctx.scale( 0.4, 0.4 );
+    ctx.rotate( -Math.PI/2 );
+
+    // Hour marks. ---------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.scale.ticks.major;
+    ctx.fillStyle   = 'black';
+    ctx.lineWidth   = 5;
+
+    ctx.beginPath( );
+
+    for ( i = 0; i < 24; i++ )
+    {
+      ctx.rotate( Math.PI/12 );
+      ctx.moveTo( ( 80*iR + 50 )/100, 0 );
+      ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+    }
+
+    ctx.stroke( );
+
+    ctx.save( );
+
+    ctx.font         = fonList.scale.major;
+    ctx.textAlign    = 'center';
+    ctx.textBaseline = 'middle';
+
+    var dAng;
+    var iOff = ctx.measureText( '00' ).width + 4;
+    var dRad = ( 80*iR + 50 )/100 - iOff/2;
+
+    ctx.rotate( Math.PI/2 );
+
+    for ( i = 0; i < 24; i++ )
+    {
+      ctx.fillStyle = colList.scale.number.major;
+      ctx.font = fonList.scale.major;
+
+      dAng = ( i - 5 )*Math.PI/12;
+      ctx.fillText( i + 1, dRad*Math.cos( dAng ), dRad*Math.sin( dAng ) );
+
+      if ( ( i + 1 )%2 == 0 )
+      {
+        ctx.fillStyle = colList.scale.number.minor;
+        ctx.font = fonList.scale.minor;
+
+        var iOffSec = ctx.measureText( '00' ).width + 4;
+        var dRadSec = ( 66*iR + 50 )/100 - iOffSec/2;
+
+        ctx.fillText( 5*( i + 1 )/2, dRadSec*Math.cos( dAng ), dRadSec*Math.sin( dAng ) );
+      }
+    }
+
+    ctx.font = fonList.title;
+    ctx.fillStyle = colList.title;
+
+    ctx.fillText( 'Zechnus', 0, -( 48*iR + 50 )/100 );
+    ctx.fillText( 'Classic 24', 0, -( 48*iR + 50 )/100 + 14 );
+
+    ctx.font = fonList.date;
+    ctx.fillStyle = colList.date;
+
+    ctx.fillText( strDate, 0, ( 48*iR + 50 )/100 - 16 );
+
+    ctx.font = fonList.time;
+    ctx.fillStyle = colList.time;
+
+    ctx.fillText( strTime, 0, ( 48*iR + 50 )/100 );
+
+    ctx.restore( );
+    ctx.restore( );
+
+    // Minute marks. -------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.scale.ticks.middle;
+    ctx.fillStyle   = 'black';
+    ctx.lineWidth   = 2;
+
+    ctx.beginPath( );
+
+    for ( i = 0; i < 120; i++ )
+    {
+      if ( i%5!= 0 )
+      {
+        ctx.moveTo( ( 86*iR + 50 )/100, 0 );
+        ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+      }
+
+      ctx.rotate( Math.PI/60 );
+    }
+
+    ctx.stroke( );
+    ctx.restore( );
+
+    // Write hours. --------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.hand.hour;
+    ctx.fillStyle   = 'black';
+    ctx.lineCap     = 'round';
+    ctx.lineWidth   = 7;
+
+    ctx.rotate( Math.PI*( iHour + ( iMin + iSec/60.0 )/60.0 )/12.0 );
+
+    ctx.beginPath( );
+    ctx.moveTo( -( 12*iR + 50 )/100, 0 );
+    ctx.lineTo(  ( 54*iR + 50 )/100, 0 );
+    ctx.stroke( );
+
+    ctx.restore( );
+
+    // Write minutes. ------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.hand.minute;
+    ctx.fillStyle   = 'black';
+    ctx.lineCap     = 'round';
+    ctx.lineWidth   = 5;
+
+    ctx.rotate( Math.PI*( iMin + iSec/60.0 )/30.0 );
+
+    ctx.beginPath( );
+    ctx.moveTo( -( 19*iR + 50 )/100, 0 );
+    ctx.lineTo(  ( 72*iR + 50 )/100, 0 );
+    ctx.stroke( );
+
+    ctx.restore( );
+
+    // Write seconds. ------------------------------------------------------
+
+    ctx.save( );
+
+    ctx.strokeStyle = colList.hand.second;
+    ctx.fillStyle   = colList.hand.second;
+    ctx.lineCap     = 'round';
+    ctx.lineWidth   = 3;
+
+    if ( true == ob.dateTime( ).showSeconds( ) )
+    {
+      ctx.rotate( Math.PI*iSec/30.0 );
+
+      ctx.beginPath( );
+
+      ctx.moveTo( -( 20*iR + 50 )/100, 0 );
+      ctx.lineTo(  ( 75*iR + 50 )/100, 0 );
+
+      ctx.stroke( );
+
+      ctx.beginPath( );
+
+      ctx.lineCap = 'butt';
+
+      if ( ( 2*iSec )%5!= 0 )
+      {
+        ctx.lineWidth = 2;
+        ctx.moveTo( ( 86*iR + 50 )/100, 0 );
+        ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+      }
+      else
+      {
+        ctx.lineWidth = 5;
+        ctx.moveTo( ( 80*iR + 50 )/100, 0 );
+        ctx.lineTo( ( 90*iR + 50 )/100, 0 );
+      }
+
+      ctx.stroke( );
+    }
+
+    ctx.beginPath( );
+    ctx.arc( 0, 0, ( 5*iR + 50 )/100, 0, 2*Math.PI, true );
+    ctx.fill( );
+
+    ctx.restore( );
+
+    // Write border. -------------------------------------------------------
+
+    ctx.beginPath( );
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = colList.border;
+    ctx.arc( 0, 0, ( 95*iR + 50 )/100, 0, 2*Math.PI, true );
+    ctx.stroke( );
+
+    ctx.restore( );
+  }; // End of clock24H.
+
+
+  // =========================================================================
+  // FUNCTION update
+  // =========================================================================
+
+  ob.update = function( )
+  {
+    var date = ob.dateTime( ).currentDateTime( );
+
+
+    if ( true == ob.compare( date, timeoutAt ) )
+    {
+      ob.timeout( );
+
+      if ( false == bTimeoutRepeat )
+        timeoutAt = null;
+    }
+
+    switch( iMode )
+    {
+      case 10: ob.clock10H( date ); break;
+      case 20: ob.clock20H( date ); break;
+      case 12: ob.clock12H( date ); break;
+      case 24: ob.clock24H( date ); break;
+
+      default:
+        ob.clock12H( date );
+      break;
+    }
+  }; // End of update.
+
+
+  // =========================================================================
+  // FUNCTION showSeconds
+  // =========================================================================
+
+  ob.showSeconds = function( )
+  {
+    return ob.dateTime( ).showSeconds( );
+  }; // End of showSeconds.
+
+
+  // =========================================================================
+  // FUNCTION setShowSeconds
+  // =========================================================================
+
+  ob.setShowSeconds = function( bValue )
+  {
+    ob.dateTime( ).setShowSeconds(
+      ( undefined != bValue && null != bValue ) ? bValue : true );
+  }; // End of setShowSeconds.
+
+
+  // =========================================================================
+  // FUNCTION mode
+  // =========================================================================
+
+  ob.mode = function( )
+  {
+    return iMode;
+  }; // End of mode.
+
+
+  // =========================================================================
+  // FUNCTION setMode
+  // =========================================================================
+
+  ob.setMode = function( iValue )
+  {
+    if ( 10 != iValue && 20 != iValue && 12 != iValue && 24 != iValue )
+      iValue = 12;
+
+    iMode = iValue;
+  }; // End of setMode.
+
+
+  // =========================================================================
+  // FUNCTION isActive
+  // =========================================================================
+
+  ob.isActive = function( )
+  {
+    return ( null != iTimerID );
+  }; // End of isActive.
+
+
+  // =========================================================================
+  // FUNCTION stop
+  // =========================================================================
+
+  ob.stop = function( )
+  {
+    if ( true == ob.isActive( ) )
+      clearInterval( iTimerID );
+  }; // End of stop.
+
+
+  // =========================================================================
+  // FUNCTION start
+  // =========================================================================
+
+  ob.start = function( iArgMode, bArgShowSeconds )
+  {
+    var iInterval = 0;
+
+
+    ob.setShowSeconds( bArgShowSeconds );
+    ob.setMode( iArgMode );
+
+    ob.dateTime( ).setLongFormat( false );
+
+    ob.stop( );
+
+    switch( iMode )
+    {
+      case 10: iInterval =  864; break;
+      case 20: iInterval =  432; break;
+
+      case 12: iInterval = 1000; break;
+      case 24: iInterval =  500; break;
+
+      default:
+        iInterval = 1000;
+      break;
+    }
+
+    iTimerID = setInterval( ob.update, iInterval );
+
+    ob.update( );
+  }; // End of start.
+} // End of Object OBAnalogClock
+

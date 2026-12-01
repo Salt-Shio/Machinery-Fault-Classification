@@ -1,0 +1,596 @@
+//******************************************************************************
+//
+// common.js
+//
+//******************************************************************************
+//
+// Author..: José Fernando Leite de Oliveira
+//
+// Begin...: Mon Nov 29 2010
+// Modified: Tue Jul 23 2013
+//
+// Email...: jose.oliveira@smt.ufrj.br
+//
+//******************************************************************************
+//
+// Copyright (C) 2011 - 2013 by José Fernando Leite de Oliveira
+//
+// This program is free software; you can redistribute it  and/or  modify  it
+// under the terms of the GNU General Public License as published by the Free
+// Software Foundation; either version 2 of the License, or  (at your option)
+// any later version.
+//
+// This program is distributed in  the  hope  that  it  will  be  useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+// or FITNESS FOR A PARTICULAR PURPOSE. See the GNU  General  Public  License
+// for more details.
+//
+// You should have received a copy of the GNU General  Public  License  along
+// with this program; if not, write to the  Free  Software  Foundation, Inc.,
+// 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
+//
+//******************************************************************************
+//
+// Copyright (C) 2013 by José Fernando Leite de Oliveira
+//
+// Licensed under the Apache License, Version 2.0 (the "License"); you may not
+// use this file except in compliance with the License.  You may obtain a copy
+// of the License at
+//
+//                http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless  required  by  applicable  law  or  agreed  to  in writing, software
+// distributed under the License is distributed on an "AS IS"  BASIS,  WITHOUT
+// WARRANTIES OR  CONDITIONS OF ANY KIND,  either express or implied.  See the
+// License for  the  specific language governing permissions  and  limitations
+// under the License.
+//
+//******************************************************************************
+
+// Use clock.js
+
+
+//******************************************************************************
+// GLOBAL
+//******************************************************************************
+
+var imageTimerID = null;
+
+
+//******************************************************************************
+// FUNCTION readValue
+//******************************************************************************
+
+function readValue( strID )
+{
+  var el = document.getElementById( strID );
+
+
+  if ( null == el )
+    return '';
+
+  return el.value;
+} // End of readValue.
+
+
+//******************************************************************************
+// FUNCTION writeValue
+//******************************************************************************
+
+function writeValue( strID, strText, bAppend )
+{
+  var el = document.getElementById( strID );
+
+
+  if ( null == el )
+    return;
+
+  if ( null == bAppend )
+    bAppend = true;
+
+  if ( null == strText )
+    strText = '';
+
+  if ( true == bAppend )
+  {
+    el.value += strText;
+    return;
+  }
+
+  el.value = strText;
+} // End of writeValue.
+
+
+//******************************************************************************
+// FUNCTION readInnerHTML
+//******************************************************************************
+
+function readInnerHTML( strID )
+{
+  var el = document.getElementById( strID );
+
+
+  if ( null == el )
+    return '';
+
+  return el.innerHTML;
+} // End of readInnerHTML.
+
+
+//******************************************************************************
+// FUNCTION writeInnerHTML
+//******************************************************************************
+
+function writeInnerHTML( strID, strText )
+{
+  var el = document.getElementById( strID );
+
+
+  if ( null == el )
+    return;
+
+  if ( null == strText )
+    strText = '';
+
+  el.innerHTML = strText;
+} // End of writeInnerHTML.
+
+
+//******************************************************************************
+// FUNCTION setCookie
+//******************************************************************************
+
+function setCookie( szName, theValue, nExpireDays )
+{
+  var dtExpire;
+  var szCookie;
+
+
+  dtExpire = new Date( );
+
+  dtExpire.setDate( dtExpire.getDate( ) + nExpireDays );
+
+  szCookie = szName + '=' + escape( theValue );
+
+  if ( nExpireDays != null )
+    szCookie = szCookie + ';expires=' + dtExpire.toUTCString( );
+
+  document.cookie = szCookie;
+} // End of setCookie.
+
+
+//******************************************************************************
+// FUNCTION getCookie
+//******************************************************************************
+
+function getCookie( szName )
+{
+  if ( document.cookie.length <= 0 )
+    return '';
+
+  var nStart;
+  var nEnd;
+
+
+  nStart = document.cookie.indexOf( szName + '=' );
+
+  if ( nStart != -1 )
+  {
+    nStart = nStart + szName.length + 1;
+    nEnd = document.cookie.indexOf( ';', nStart );
+
+    if ( nEnd == -1 )
+      nEnd = document.cookie.length;
+
+    return unescape( document.cookie.substring( nStart, nEnd ) );
+  }
+
+  return '';
+} // End of getCookie.
+
+
+//******************************************************************************
+// FUNCTION loadPeriod
+//******************************************************************************
+
+function loadPeriod( szName, defValue )
+{
+  var nPeriod;
+  var szCookie;
+
+
+  if ( defValue <= 0 )
+    defValue = 1;
+
+  nPeriod = defValue;
+
+  szCookie = getCookie( szName );
+
+  if ( szCookie != null && szCookie != '' )
+    nPeriod = parseInt( szCookie );
+
+  return nPeriod;
+} // End of loadPeriod.
+
+
+//******************************************************************************
+// FUNCTION incValue
+//******************************************************************************
+
+function incValue( szTextID, nStep, nMaxValue )
+{
+  var e;
+  var x;
+  var y;
+
+
+  e = document.getElementById( szTextID );
+  x = parseInt( e.value );
+  y = x;
+
+  x = x + nStep;
+
+  if ( x > nMaxValue )
+    x = nMaxValue;
+
+  if ( y == x )
+    return;
+
+  e.value = x;
+} // End of incValue.
+
+
+//******************************************************************************
+// FUNCTION decValue
+//******************************************************************************
+
+function decValue( szTextID, nStep, nMinValue )
+{
+  var e;
+  var x;
+  var y;
+
+
+  e = document.getElementById( szTextID );
+  x = parseInt( e.value );
+  y = x;
+
+  x = x - nStep;
+
+  if ( x < nMinValue )
+    x = nMinValue;
+
+  if ( y == x )
+    return;
+
+  e.value = x;
+} // End of decValue.
+
+
+//******************************************************************************
+// FUNCTION curValue
+//******************************************************************************
+
+function curValue( szTextID )
+{
+  var e = document.getElementById( szTextID );
+
+  return parseInt( e.value );
+} // End of curValue.
+
+
+//******************************************************************************
+// FUNCTION setValue
+//******************************************************************************
+
+function setValue( szTextID, x )
+{
+  var e;
+
+  e = document.getElementById( szTextID );
+  e.value = x;
+} // End of setValue.
+
+
+//******************************************************************************
+// FUNCTION changeState
+//******************************************************************************
+
+function changeState( elImg, szLed, bState )
+{
+  var elLed = document.getElementById( 'LEDCAM_' + szLed );
+
+
+  if ( -1 != elImg.src.indexOf( 'figs' ) )
+  {
+    elLed.style.borderColor     = '#505050';
+    elLed.style.backgroundColor = '#303030';
+
+    return;
+  }
+
+  if ( true == bState )
+  {
+    if ( 0 == elImg.width || 0 == elImg.height )
+    {
+      elLed.style.borderColor     = '#A0A000';
+      elLed.style.backgroundColor = '#808000';
+    }
+    else
+    {
+      elLed.style.borderColor     = '#00A000';
+      elLed.style.backgroundColor = '#008000';
+    }
+
+    return;
+  }
+
+  elLed.style.borderColor     = '#A00000';
+  elLed.style.backgroundColor = '#800000';
+} // End of changeState.
+
+
+//******************************************************************************
+// FUNCTION ledWaitState
+//******************************************************************************
+
+function ledWaitState( nNumLeds )
+{
+  var i;
+  var szLed;
+  var elLed;
+
+
+  if ( nNumLeds <  1 ) nNumLeds =  1;
+  if ( nNumLeds > 18 ) nNumLeds = 18;
+
+  for ( i = 1; i <= nNumLeds; ++i )
+  {
+    szLed = ( i < 10 ) ? ( '0' + i ) : i;
+
+    elLed = document.getElementById( 'LEDCAM_' + szLed );
+
+    elLed.style.borderColor     = '#505050';
+    elLed.style.backgroundColor = '#303030';
+  }
+} // End of ledWaitState.
+
+
+//******************************************************************************
+// FUNCTION refreshTime
+//******************************************************************************
+
+function refreshTime( )
+{
+  var curDate = new Date( );
+
+
+  document.getElementById( 'CURDATE' ).innerHTML = formatDate( curDate ) + ' '
+                                                 + formatTime( curDate );
+
+  timedRefreshTime( 1000 );
+} // End of refreshTime.
+
+
+//******************************************************************************
+// FUNCTION updateImageTime
+//******************************************************************************
+
+function updateImageTime( )
+{
+  var elTime = document.getElementById( 'UPDATED' );
+  var obTime = new OBTime( );
+
+
+  elTime.innerHTML = 'Atualizado às ' + obTime.current( );
+} // End of updateImageTime.
+
+
+//******************************************************************************
+// FUNCTION periodBulletin
+//******************************************************************************
+
+function periodBulletin( )
+{
+  return 16*60*1000;
+} // End of periodBulletin.
+
+
+//******************************************************************************
+// FUNCTION timedRefreshImage
+//******************************************************************************
+
+function timedRefreshImage( timeoutPeriod )
+{
+  imageTimerID = setTimeout( 'refreshImage( );', timeoutPeriod + 89 );
+} // End of timedRefreshImage.
+
+
+//******************************************************************************
+// FUNCTION updateImage
+//******************************************************************************
+
+function updateImage( )
+{
+  if ( null != imageTimerID )
+    clearTimeout( imageTimerID );
+
+  refreshImage( );
+} // End of updateImage.
+
+
+//******************************************************************************
+// FUNCTION timedRefreshBulletin
+//******************************************************************************
+
+function timedRefreshBulletin( timeoutPeriod )
+{
+  setTimeout( 'refreshBulletin( );', timeoutPeriod );
+} // End of timedRefreshBulletin.
+
+
+//******************************************************************************
+// FUNCTION legendSource
+//******************************************************************************
+
+function legendSource( szID, szUrl, szImg )
+{
+  document.getElementById( szID ).src = szUrl + szImg;
+} // End of legendSource.
+
+
+//******************************************************************************
+// FUNCTION refreshLegend
+//******************************************************************************
+
+function refreshLegend( )
+{
+  var url = 'http://transito.rio.rj.gov.br/imgs/';
+
+
+  legendSource( 'LEGEND_01', url, 'legVerdeMaior.gif'    );
+  legendSource( 'LEGEND_02', url, 'legAmareloMaior.gif'  );
+  legendSource( 'LEGEND_03', url, 'legLaranjaMaior.gif'  );
+  legendSource( 'LEGEND_04', url, 'legVermelhoMaior.gif' );
+  legendSource( 'LEGEND_05', url, 'legCinzaMaior.gif'    );
+} // End of refreshLegend.
+
+
+//******************************************************************************
+// FUNCTION mapSource
+//******************************************************************************
+
+function mapSource( szID, szUrl, szImg )
+{
+  document.getElementById( szID ).src = szUrl + szImg;
+} // End of mapSource.
+
+
+//******************************************************************************
+// FUNCTION imageSource
+//******************************************************************************
+
+function imageSource( szID, szUrl, szImg, iTime )
+{
+  document.getElementById( szID ).src = szUrl + szImg + '?' + iTime;
+} // End of imageSource.
+
+
+//******************************************************************************
+// FUNCTION bulletinSource
+//******************************************************************************
+
+function bulletinSource( szID, szUrl, szCode )
+{
+  document.getElementById( szID ).src = szUrl + '?codigo=' + szCode;
+} // End of bulletinSource.
+
+
+//******************************************************************************
+// FUNCTION readValue
+//******************************************************************************
+
+function readValue( strID )
+{
+  var el = document.getElementById( strID );
+
+
+  if ( null == el )
+    return '';
+
+  return el.value;
+} // End of readValue.
+
+
+//******************************************************************************
+// FUNCTION writeValue
+//******************************************************************************
+
+function writeValue( strID, strText, bAppend )
+{
+  var el = document.getElementById( strID );
+
+
+  if ( null == el )
+    return;
+
+  if ( null == bAppend )
+    bAppend = true;
+
+  if ( null == strText )
+    strText = '';
+
+  if ( true == bAppend )
+  {
+    el.value += strText;
+    return;
+  }
+
+  el.value = strText;
+} // End of writeValue.
+
+
+//******************************************************************************
+// FUNCTION readInnerHTML
+//******************************************************************************
+
+function readInnerHTML( strID )
+{
+  var el = document.getElementById( strID );
+
+
+  if ( null == el )
+    return '';
+
+  return el.innerHTML;
+} // End of readInnerHTML.
+
+
+//******************************************************************************
+// FUNCTION writeInnerHTML
+//******************************************************************************
+
+function writeInnerHTML( strID, strText )
+{
+  var el = document.getElementById( strID );
+
+
+  if ( null == el )
+    return;
+
+  if ( null == strText )
+    strText = '';
+
+  el.innerHTML = strText;
+} // End of writeInnerHTML.
+
+
+//******************************************************************************
+// FUNCTION addWindowEvent
+//******************************************************************************
+
+function addWindowEvent( szEvent, fn )
+{
+  var addEvent;
+
+
+  addEvent = window.addEventListener;
+
+  if ( addEvent != null )
+  {
+    addEvent( szEvent, fn, false );
+    return true;
+  }
+
+  addEvent = window.attachEvent;
+
+  if ( addEvent != null )
+  {
+    addEvent( 'on' + szEvent, fn );
+    return true;
+  }
+
+  return false;
+} // End of addWindowEvent.
+
+

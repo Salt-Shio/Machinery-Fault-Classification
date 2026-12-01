@@ -1,0 +1,20 @@
+# 資料檔太大，不進版控，只留說明文件
+datasets/mafaulda/*
+!datasets/mafaulda/README.md
+
+datasets/mafaulda-sound/*
+!datasets/mafaulda-sound/README.md
+!datasets/mafaulda-sound/metadata.csv
+
+datasets/mafaulda-archive/*.zip
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# 系統檔
+Thumbs.db
+desktop.ini
+.DS_Store
