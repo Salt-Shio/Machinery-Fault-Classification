@@ -88,3 +88,36 @@ University of Ottawa Electric Motor Dataset，定速與變速。
 | 官網簡介的「inner and outer bearing faults」 | 不處理 | 只是措辭，資料夾名稱是 underhang、overhang，不會讀錯 | — |
 | 加速度計型號的位置沒寫 | 不處理 | [階段 1](1-problem-definition.md) 的需求是根據聲音分類，只用麥克風（第 8 欄），用不到加速度計 | — |
 | Kaggle 版和官網版是否相同 | 用 notebook 查 | **相同**。官網 `full.zip`（伺服器標示 2017-04-08）和本機 Kaggle 版 zip 的 1951 個 CSV，路徑、大小、CRC32 全部相同；本機解壓縮出來的 CSV 也全部跟 zip 相同。官網 zip 的檔案目錄存在 `datasets/mafaulda-archive/official-full-zip-directory.json` | [notebooks/2-defect-checks.ipynb](../../notebooks/2-defect-checks.ipynb) 第 1 節 |
+
+## 處理階段 1 留下的項目
+
+### 類別
+
+決定日期：2026-12-02。[階段 1](1-problem-definition.md) 留下「具體分成哪幾類」，要有資料才能定。
+
+**分成 6 類，用最上層的資料夾**：
+
+| 類別 | 檔數 | 底下的資料夾 |
+|---|---|---|
+| normal | 49 | — |
+| horizontal-misalignment | 197 | 4 種偏移量 |
+| vertical-misalignment | 301 | 6 種偏移量 |
+| imbalance | 333 | 7 種配重 |
+| underhang | 558 | 3 種軸承代號 × 4 種配重 |
+| overhang | 513 | 3 種軸承代號 × 4 種配重 |
+
+檔數來自[基本檢查](#基本檢查)，跟官網相同。
+
+**原因**：
+
+- 階段 1 的假設是正常一類，加上每一種異常各一類。官網 1.1 節列的 6 種狀態，跟最上層的 6 個資料夾一一對應。
+- 軸承代號（`cage_fault`、`outer_race`、`ball_fault`）不當類別，見[缺陷處理](#缺陷處理)。
+- 偏移量和配重是同一種異常的不同程度，不當類別。
+- 不把 underhang、overhang 合成一類「軸承故障」：缺陷軸承裝在哪個位置是官網定義的兩種狀態，知道是哪一顆軸承壞了對維修也比較有用。
+
+**帶出的事**：
+
+- 類別數 $K = 6$，基準線（全部猜同一類）的 balanced accuracy 是 $1/6$。
+- 0g 的軸承故障歸在 underhang、overhang，不算 normal，因為軸承仍然是壞的。
+- underhang、overhang 的檔案大多也加了不平衡的配重（6、20、35 g），要分辨的是軸承有沒有壞，不是有沒有不平衡。
+- 各類的檔數最多差約 11 倍（normal 49、underhang 558），切 test set 時要考慮。

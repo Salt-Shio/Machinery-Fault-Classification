@@ -21,7 +21,7 @@ notebook：`notebooks/2-defect-checks.ipynb`，結果和決定寫進 `docs/spec/
 
 ## 3. 處理階段 1 留下的項目
 
-- [ ] 定具體分成哪幾類，寫進 `docs/spec/2-data.md`
+- [x] 定具體分成哪幾類，寫進 `docs/spec/2-data.md`
 
 ## 4. 決定 test set 的切法
 
