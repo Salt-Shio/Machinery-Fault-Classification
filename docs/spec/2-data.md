@@ -70,3 +70,21 @@ University of Ottawa Electric Motor Dataset，定速與變速。
 | 缺值 | 官網沒寫 | 沒有空格或 NaN，也沒有無限大 | — | 3 節 |
 
 結論：基本檢查沒有發現問題。本機資料跟 Kaggle 列的檔案相同，結構跟官網的說法一致。
+
+### 缺陷處理
+
+決定日期：2026-12-01。每一列對應 [datasets/mafaulda/README.md](../../datasets/mafaulda/README.md#已知缺陷)「已知缺陷」裡的一項。判斷標準：會不會影響後面怎麼用這份資料（聲音怎麼讀、類別怎麼分、test set 怎麼切）。
+
+| 缺陷 | 怎麼處理 | 結果和決定 | 依據 |
+|---|---|---|---|
+| 軸承故障的名稱互相矛盾 | 不處理 | 各來源的說法都不同，無法確定哪個對。`cage_fault`、`outer_race`、`ball_fault` 只當沒有意義的代號，不拿來當類別 | — |
+| 學士論文表 2.2 的 underhang、overhang 標反 | 不處理 | 只有論文表格寫錯；官網、學士論文內文、資料夾名稱三者一致 | — |
+| 取樣率 | 用 notebook 查 | **51,200 Hz**，每檔 250,000 點約 4.883 秒。用電網 60 Hz 雜訊當時鐘：51,200 的預期位置上有 5 個倍頻存在（60、120、180、240、360 Hz，在 88–97% 的檔案出現），50,000 的預期位置 0 個（11–26%）。官網 1.3 節擷取卡寫的 51.2 kHz 正確，官網 1.4 節和兩篇論文寫的 50 kHz 不採用。限制：這個結論的前提是「位置固定的那串峰是 60 Hz 電網雜訊」 | [notebooks/2-defect-checks.ipynb](../../notebooks/2-defect-checks.ipynb) 第 2 節 |
+| 檔名沒有說明 | 用 notebook 查 | **檔名是轉速，單位 Hz**。1951 個檔名都是 0.2048 Hz（51,200 ÷ 250,000）的整數倍。用轉速計脈衝量得到轉速的 1817 檔中，1815 檔跟檔名相差在 0.2048 Hz 以內（99.89%），相差的中位數 0.05 Hz。不吻合 2 檔：`underhang/outer_race/35g/48.9472`（差 0.332 Hz）、`vertical-misalignment/1.27mm/24.7808`（差 0.228 Hz），先不處理。另有 134 檔的轉速計多了窄脈衝，量不到轉速，檔名未驗證，其中 123 檔在 `ball_fault` 底下，完整清單在 notebook | [notebooks/2-defect-checks.ipynb](../../notebooks/2-defect-checks.ipynb) 第 3 節 |
+| CSV 有沒有表頭沒寫 | 已有答案 | 沒有表頭 | [基本檢查](#基本檢查) |
+| 轉速的敘述 | 併進檔名的檢查 | 檔名已確認是轉速，之後用每個檔案的檔名當轉速，文件對轉速的描述不再處理。量不到轉速的 134 檔，檔名當轉速是推定 | [notebooks/2-defect-checks.ipynb](../../notebooks/2-defect-checks.ipynb) 第 3 節 |
+| 軸承故障加的配重 | 不處理，採用資料夾名稱 | 配重是 0、6、20、35 g，跟官網分表、學士論文表 2.2 一致。0g 是沒加配重（學士論文 2.3 節：除了平衡的配置，另外加 3 種不平衡），軸承仍然是壞的 | — |
+| 垂直不對心的筆誤 | 不處理 | 資料夾名稱 `1.78mm` 跟官網表格一致，只是內文打錯 | — |
+| 官網簡介的「inner and outer bearing faults」 | 不處理 | 只是措辭，資料夾名稱是 underhang、overhang，不會讀錯 | — |
+| 加速度計型號的位置沒寫 | 不處理 | [階段 1](1-problem-definition.md) 的需求是根據聲音分類，只用麥克風（第 8 欄），用不到加速度計 | — |
+| Kaggle 版和官網版是否相同 | 用 notebook 查 | **相同**。官網 `full.zip`（伺服器標示 2017-04-08）和本機 Kaggle 版 zip 的 1951 個 CSV，路徑、大小、CRC32 全部相同；本機解壓縮出來的 CSV 也全部跟 zip 相同。官網 zip 的檔案目錄存在 `datasets/mafaulda-archive/official-full-zip-directory.json` | [notebooks/2-defect-checks.ipynb](../../notebooks/2-defect-checks.ipynb) 第 1 節 |
