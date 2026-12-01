@@ -1,9 +1,8 @@
-# 資料檔太大，不進版控，只留說明文件
+# 資料檔太大，不進版控，只留說明文件和 test set 清單
 datasets/mafaulda/*
 !datasets/mafaulda/README.md
 
 datasets/mafaulda-sound/*
-!datasets/mafaulda-sound/README.md
 !datasets/mafaulda-sound/metadata.csv
 
 datasets/mafaulda-archive/*.zip

@@ -32,5 +32,5 @@ notebook：`notebooks/2-defect-checks.ipynb`，結果和決定寫進 `docs/spec/
 
 ## 5. 提取聲音、正式切 test set（script）
 
-- [ ] 從原始 CSV 提取麥克風訊號
-- [ ] 照第 4 項的切法切出 test set
+- [x] 從原始 CSV 提取麥克風訊號
+- [x] 照第 4 項的切法切出 test set

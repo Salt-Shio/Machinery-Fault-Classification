@@ -185,3 +185,44 @@ test 筆數來自[切 test set](#切-test-set)。依據：[notebooks/2-baseline-
 - 只用資料夾和檔數，沒有看資料內容。
 
 **假設**：test 的每個檔案，train 都有同一個資料夾、只差轉速的檔案。所以 test 的成績代表「同一台機台、看過的故障程度、新錄的一段」，不代表沒看過的故障程度，也不代表別台機台。
+
+**清單**：`datasets/mafaulda-sound/metadata.csv` 的 `split` 欄，由 [datasets/prepare_mafaulda_sound.py](../../datasets/prepare_mafaulda_sound.py) 產生。腳本重跑時，新切的結果跟這份清單不同就會停止，不寫任何檔案。
+
+**驗證**（2026-12-02 執行腳本）：
+
+| 判定標準 | 結果 |
+|---|---|
+| 每個最底層資料夾的 test 檔數 = round(20% × 檔數) | 42 個資料夾都符合 |
+| test 394、train 1557，兩邊不重疊，合起來是全部 1951 個原始檔案 | 符合 |
+| 同一個種子重跑，test 清單相同 | 同一次執行切兩次相同；另開一次執行切的結果，跟 `metadata.csv` 也相同 |
+
+train、test 的轉速範圍都是約 12–62 Hz，中位數分別是 35.64、37.07 Hz。
+
+## 轉成好讀的格式
+
+決定日期：2026-12-02。跟[切 test set](#切-test-set) 用同一支腳本：[datasets/prepare_mafaulda_sound.py](../../datasets/prepare_mafaulda_sound.py)。
+
+輸出在 `datasets/mafaulda-sound/`：
+
+| 項目 | 內容 |
+|---|---|
+| 訊號 | 只留麥克風（原始 CSV 第 8 欄）。每個原始檔案存成一個 `.npy`，250,000 點，float32 |
+| 資料夾 | `train/`、`test/` 底下，各自照原始資料的資料夾結構 |
+| 取樣率 | 51,200 Hz（[缺陷處理](#缺陷處理)），`.npy` 裡沒有存 |
+| `metadata.csv` | 每個檔案一列：`path`（相對於 `datasets/mafaulda-sound/`）、`split`、`class`、`folder`（最底層資料夾）、`speed_hz`（取自檔名，見[缺陷處理](#缺陷處理)） |
+
+`.npy` 約 1.9 GB，不進版控，用腳本重新產生，約 3 分鐘；`metadata.csv` 進版控。
+
+**原因**：
+
+- 只留麥克風：[階段 1](1-problem-definition.md) 的需求是根據聲音分類。
+- 分成 `train/`、`test/` 兩個資料夾：後面的階段只讀 `train/`，不會不小心用到 test。
+- float32：大小是 float64 的一半，轉換造成的誤差在 float32 的捨入精度以內（見下表）。
+
+**驗證**（2026-12-02 執行腳本）：
+
+| 判定標準 | 結果 |
+|---|---|
+| 1951 個 `.npy`，跟 `metadata.csv` 一一對應，每個 250,000 點、float32 | 符合 |
+| 沒有 NaN 或 inf | 符合 |
+| 轉成 float32 前後的相對誤差 $\le 2^{-24} \approx 5.96 \times 10^{-8}$ | 符合，最大 $5.94 \times 10^{-8}$ |
