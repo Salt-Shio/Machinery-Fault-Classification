@@ -6,11 +6,11 @@
 
 跟官網和 `datasets/mafaulda/README.md` 對照。notebook：`notebooks/2-basic-checks.ipynb`，結果寫進 `docs/spec/2-data.md`。
 
-- [ ] 各資料夾的檔數
-- [ ] 每個檔案的欄數、列數
-- [ ] 型別
-- [ ] 缺值
-- [ ] 有沒有表頭
+- [x] 各資料夾的檔數
+- [x] 每個檔案的欄數、列數
+- [x] 型別
+- [x] 缺值
+- [x] 有沒有表頭
 
 ## 2. 缺陷處理與佐證（notebook）
 
