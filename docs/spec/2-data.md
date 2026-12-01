@@ -121,3 +121,67 @@ University of Ottawa Electric Motor Dataset，定速與變速。
 - 0g 的軸承故障歸在 underhang、overhang，不算 normal，因為軸承仍然是壞的。
 - underhang、overhang 的檔案大多也加了不平衡的配重（6、20、35 g），要分辨的是軸承有沒有壞，不是有沒有不平衡。
 - 各類的檔數最多差約 11 倍（normal 49、underhang 558），切 test set 時要考慮。
+
+### 要比基準線高出多少
+
+決定日期：2026-12-02。[階段 1](1-problem-definition.md) 留下「要比基準線高出多少才算數」：test 的筆數有限，隨機亂猜也可能靠運氣超過 $1/K$。
+
+**門檻**：每一筆都從 6 類裡隨機亂猜，能達到這個分數的機率不到 5%。階段 6 量 test 時，下面每一項都要達到門檻。階段 1 成功標準的「高於 $1/K$」，具體就是要高到這裡的門檻。
+
+| 項目 | test 筆數 | 門檻 |
+|---|---|---|
+| balanced accuracy | 394 | 0.2114 |
+| recall：normal | 10 | 5 / 10 = 0.500 |
+| recall：horizontal-misalignment | 40 | 12 / 40 = 0.300 |
+| recall：vertical-misalignment | 60 | 16 / 60 = 0.267 |
+| recall：imbalance | 67 | 17 / 67 = 0.254 |
+| recall：underhang | 113 | 27 / 113 = 0.239 |
+| recall：overhang | 104 | 25 / 104 = 0.240 |
+
+test 筆數來自[切 test set](#切-test-set)。依據：[notebooks/2-baseline-margin.ipynb](../../notebooks/2-baseline-margin.ipynb)。
+
+**算法**：
+
+- 每一類的 recall：要算 $P(X_k \ge x)$，也就是亂猜時第 $k$ 類（test 有 $n_k$ 筆）猜中 $x$ 筆以上的機率。門檻是使 $P(X_k \ge x) < 5\%$ 的最小 $x$，recall 門檻是 $x / n_k$。$X_k$ 服從二項分布 $\text{Bin}(n_k, 1/6)$，機率可以直接算。
+- balanced accuracy：要算 $P(\text{BA} \ge b)$，也就是亂猜時 balanced accuracy 達到 $b$ 以上的機率。門檻是使 $P(\text{BA} \ge b) < 5\%$ 的最小 $b$。這個機率沒有現成的公式，改用模擬：亂猜 1,000,000 次，取 $\text{BA} \ge b$ 的比例。模擬的平均和標準差跟理論值相差不到 0.0001。
+
+**原因**：
+
+- 參考對象沿用階段 1 定 $1/K$ 時的「每一筆都隨機亂猜」。5% 是常用的顯著水準。
+- 門檻只由各類在 test 的筆數決定，跟切的隨機種子無關，所以在切之前就定好，不會看了 test 才訂。
+- 需求沒有給目標數字，這仍然是「有沒有學到東西、有沒有放棄任何一類」的最低標準。
+
+## 切 test set
+
+決定日期：2026-12-02。
+
+| 項目 | 決定 |
+|---|---|
+| 單位 | 檔案，一個 CSV 是一次錄音 |
+| 分層 | 42 個最底層資料夾，每個各自隨機抽 round(20% × 檔數) 個檔案當 test |
+| 比例 | 20% |
+| 隨機種子 | 42 |
+
+各類的檔數：
+
+| 類別 | 全部 | test | train |
+|---|---|---|---|
+| normal | 49 | 10 | 39 |
+| horizontal-misalignment | 197 | 40 | 157 |
+| vertical-misalignment | 301 | 60 | 241 |
+| imbalance | 333 | 67 | 266 |
+| underhang | 558 | 113 | 445 |
+| overhang | 513 | 104 | 409 |
+| 合計 | 1951 | 394 | 1557 |
+
+依據：[notebooks/2-baseline-margin.ipynb](../../notebooks/2-baseline-margin.ipynb) 第 1 節。
+
+**原因**：
+
+- 單位用檔案：後面的階段可能把一段錄音切成好幾段，同一段錄音切出的片段要在同一邊。
+- 不把整個資料夾留給 test：normal 只有一個資料夾，整個放進 test 就沒有 normal 可以訓練，放進 train 就沒有 normal 可以測。
+- 分到最底層資料夾：各類的檔數最多差約 11 倍，整份資料一起隨機抽，normal 在 test 有幾檔會隨種子變動。分到最底層資料夾，test 涵蓋每種程度、每個軸承代號，比例跟整份資料一樣。
+- 比例 20%：比例越高，test 的成績越細，但 normal 只有 49 檔，test 拿走越多，能訓練的越少。
+- 只用資料夾和檔數，沒有看資料內容。
+
+**假設**：test 的每個檔案，train 都有同一個資料夾、只差轉速的檔案。所以 test 的成績代表「同一台機台、看過的故障程度、新錄的一段」，不代表沒看過的故障程度，也不代表別台機台。

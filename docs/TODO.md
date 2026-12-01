@@ -25,10 +25,10 @@ notebook：`notebooks/2-defect-checks.ipynb`，結果和決定寫進 `docs/spec/
 
 ## 4. 決定 test set 的切法
 
-寫進 `docs/spec/2-data.md`。
+寫進 `docs/spec/2-data.md`。門檻的計算：`notebooks/2-baseline-margin.ipynb`。
 
-- [ ] 切法
-- [ ] 要比基準線高出多少才算數（階段 1 留下的項目）
+- [x] 切法
+- [x] 要比基準線高出多少才算數（階段 1 留下的項目）
 
 ## 5. 提取聲音、正式切 test set（script）
 
