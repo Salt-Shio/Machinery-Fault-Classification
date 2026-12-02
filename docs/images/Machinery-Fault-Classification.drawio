@@ -1,0 +1,104 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="Mfu4mTzpWqkEbSLaeHdq" name="第1頁">
+    <mxGraphModel dx="1414" dy="795" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="階段 1&lt;br&gt;定義問題" vertex="1">
+          <mxGeometry height="60" width="160" x="220" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="階段 2&lt;br&gt;取得資料、切出 test set" vertex="1">
+          <mxGeometry height="60" width="160" x="220" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="testset" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fillColor=#f8cecc;strokeColor=#b85450;" value="test set&lt;br&gt;放著不看" vertex="1">
+          <mxGeometry height="80" width="120" x="560" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="loop" parent="1" style="swimlane;startSize=40;whiteSpace=wrap;html=1;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="階段 3–6：反覆進行好幾輪，只用 train（交叉驗證）&lt;br&gt;第一輪每個階段只做到能往下走，先打通整條流程" vertex="1">
+          <mxGeometry height="560" width="520" x="40" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="loop" style="rounded=1;whiteSpace=wrap;html=1;" value="階段 3&lt;br&gt;探索資料" vertex="1">
+          <mxGeometry height="60" width="160" x="180" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" parent="loop" style="rounded=1;whiteSpace=wrap;html=1;" value="階段 4&lt;br&gt;準備資料" vertex="1">
+          <mxGeometry height="60" width="160" x="180" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" parent="loop" style="rounded=1;whiteSpace=wrap;html=1;" value="階段 5&lt;br&gt;比較模型" vertex="1">
+          <mxGeometry height="60" width="160" x="180" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" parent="loop" style="rounded=1;whiteSpace=wrap;html=1;" value="階段 6&lt;br&gt;調參" vertex="1">
+          <mxGeometry height="60" width="160" x="180" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="d" parent="loop" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="交叉驗證的錯誤&lt;br&gt;還有要改的？" vertex="1">
+          <mxGeometry height="90" width="180" x="170" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="loop" source="s3" style="labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="loop" source="s4" style="labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="loop" source="s5" style="labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="s6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="loop" source="s6" style="labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="loop" source="d" style="labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="s3" value="補探索">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="260" y="444" />
+              <mxPoint x="95.4" y="444" />
+              <mxPoint x="95.4" y="90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="loop" source="d" style="labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="s4" value="改前處理">
+          <mxGeometry relative="1" x="0.0509" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="260" y="437" />
+              <mxPoint x="140.5" y="437" />
+              <mxPoint x="140.5" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="final" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="模型定案&lt;br&gt;用 test set 量一次" vertex="1">
+          <mxGeometry height="60" width="160" x="220" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="階段 7&lt;br&gt;整理成果" vertex="1">
+          <mxGeometry height="60" width="160" x="220" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="s8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="階段 8&lt;br&gt;上線與維護" vertex="1">
+          <mxGeometry height="60" width="160" x="220" y="1140" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="s1" style="labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="s2" style="labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="s3" value="train">
+          <mxGeometry relative="1" x="-0.4487" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="s2" style="labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="testset">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="d" style="labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="final" value="沒有">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="testset" style="dashed=1;strokeColor=#b85450;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="final" value="迴圈中不用">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="930" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="final" style="labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="s7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="s7" style="labelBackgroundColor=default;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="s8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
