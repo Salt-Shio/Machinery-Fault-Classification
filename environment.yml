@@ -1,0 +1,17 @@
+# 重現本專案用的 conda 環境，只列專案用到的套件
+# 版本是 2026-12-04 跑出 docs/spec 裡結果時的版本；numpy、scikit-learn、xgboost 等跟 ann 環境一樣用 pip 裝
+# 建立：conda env create -f environment.yml
+name: machinery-fault-classification
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - ipykernel=7.3.0
+  - pip
+  - pip:
+      - numpy==2.4.4
+      - pandas==3.0.5
+      - scipy==1.17.1
+      - matplotlib==3.11.1
+      - scikit-learn==1.9.0
+      - xgboost==3.2.0
